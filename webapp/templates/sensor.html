@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ d.id }} · IoT Street Flood Monitor{% endblock %}
+{% block main %}
+<p><a href="/">← Painel</a></p>
+<div class="card dev s-{{ d.situacao }}">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <div><h3 style="font-size:20px">{{ d.nome }}</h3><small>{{ d.id }} · {{ d.bairro }} · intervalo nominal {{ d.intervalo_s }} s</small></div>
+    <span class="badge">{{ d.situacao|rotulo }}</span></div>
+  <h2>Nível da água — últimos {{ minutos }} min</h2>{{ grafico|safe }}
+</div>
+
+<h2>Últimas leituras</h2>
+<div class="card"><table><tr><th>Hora</th><th>Nível (cm)</th><th>Chuva (mm)</th><th>Bateria (V)</th><th>RSSI (dBm)</th><th>Situação</th></tr>
+{% for r in leituras %}<tr><td>{{ r.ts|hms }}</td><td>{{ r.nivel_agua_cm if r.nivel_agua_cm is not none else "—" }}</td>
+<td>{{ r.chuva_mm if r.chuva_mm is not none else "—" }}</td><td>{{ r.bateria_v if r.bateria_v is not none else "—" }}</td>
+<td>{{ r.rssi_dbm if r.rssi_dbm is not none else "—" }}</td>
+<td>{% if r.valida %}válida{% else %}<span style="color:#dc2626">quarentena: {{ r.motivo_invalida }}</span>{% endif %}</td></tr>{% endfor %}
+</table></div>
+
+<h2>Alertas deste sensor</h2>
+<div class="card"><table><tr><th>Severidade</th><th>Regra</th><th>Mensagem</th><th>Abertura</th><th>Encerramento</th></tr>
+{% for a in alertas %}<tr><td><span class="badge s-{{ a.severidade }}">{{ a.severidade|rotulo }}</span></td><td>{{ a.regra }}</td>
+<td>{{ a.mensagem }}</td><td>{{ a.aberto_em|hora }}</td><td>{{ a.fechado_em|hora if a.fechado_em else "em aberto" }}</td></tr>
+{% else %}<tr><td colspan="5">Nenhum alerta.</td></tr>{% endfor %}</table></div>
+{% endblock %}

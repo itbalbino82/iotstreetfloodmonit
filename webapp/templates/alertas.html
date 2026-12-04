@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Alertas · IoT Street Flood Monitor{% endblock %}
+{% block main %}
+<h2 style="margin-top:0">Histórico de alertas</h2>
+<div class="card"><table><tr><th>Severidade</th><th>Sensor</th><th>Regra</th><th>Mensagem</th><th>Abertura</th><th>Encerramento</th><th>Notificado</th></tr>
+{% for a in alertas %}<tr><td><span class="badge s-{{ a.severidade }}">{{ a.severidade|rotulo }}</span></td>
+<td><a href="/sensor/{{ a.device_id }}">{{ a.device_id }}</a><br><small style="color:#64748b">{{ nomes[a.device_id] }}</small></td>
+<td>{{ a.regra }}</td><td>{{ a.mensagem }}</td><td>{{ a.aberto_em|hora }}</td>
+<td>{{ a.fechado_em|hora if a.fechado_em else "em aberto" }}</td><td>{{ "sim" if a.notificado else "não" }}</td></tr>
+{% else %}<tr><td colspan="7">Nenhum alerta registrado.</td></tr>{% endfor %}</table></div>
+{% endblock %}

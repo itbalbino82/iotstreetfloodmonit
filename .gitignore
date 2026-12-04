@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+.vercel/
+.pytest_cache/
+docs/build/
+~$*
+.~lock*

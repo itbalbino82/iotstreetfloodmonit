@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}IoT Street Flood Monitor{% endblock %}</title>
+{% block head %}{% endblock %}
+<style>
+:root{--bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mut:#64748b;--bd:#e2e8f0;
+--NORMAL:#16a34a;--ATENCAO:#d97706;--ALERTA:#ea580c;--EMERGENCIA:#dc2626;--OFFLINE:#64748b;--FALHA:#7c3aed}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:#0f2a4a;color:#fff;padding:14px 28px;display:flex;align-items:center;gap:28px}
+header h1{font-size:18px;margin:0}header nav a{color:#cbd5e1;text-decoration:none;margin-right:18px;font-size:14px}
+header nav a:hover{color:#fff}main{max-width:1180px;margin:22px auto;padding:0 20px}
+.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cards{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px}
+.kpi b{display:block;font-size:30px}.kpi span{color:var(--mut);font-size:13px}
+.kpi{border-left:6px solid var(--c,#94a3b8)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:bold;background:var(--c,#64748b)}
+.s-NORMAL{--c:var(--NORMAL)}.s-ATENCAO{--c:var(--ATENCAO)}.s-ALERTA{--c:var(--ALERTA)}
+.s-EMERGENCIA{--c:var(--EMERGENCIA)}.s-OFFLINE{--c:var(--OFFLINE)}.s-FALHA{--c:var(--FALHA)}.s-MANUTENCAO{--c:#0891b2}
+.dev{border-top:5px solid var(--c)}.dev h3{margin:0 0 2px;font-size:16px}.dev small{color:var(--mut)}
+.big{font-size:36px;font-weight:bold}.big small{font-size:14px;color:var(--mut);font-weight:normal}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--bd)}
+th{color:var(--mut);font-size:12px;text-transform:uppercase}a{color:#2563eb}.card svg{display:block;width:100%;height:auto;margin:6px 0}h2{font-size:16px;margin:26px 0 10px}
+.banner{padding:12px 16px;border-radius:8px;color:#fff;background:var(--c);margin-bottom:10px;font-size:14px}
+</style></head>
+<body><header><h1>🌧 IoT Street Flood Monitor</h1>
+<nav><a href="/">Painel</a><a href="/alertas">Alertas</a><a href="/docs">API</a></nav></header>
+<main>{% block main %}{% endblock %}</main></body></html>

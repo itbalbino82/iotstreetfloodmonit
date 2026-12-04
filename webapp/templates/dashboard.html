@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block head %}<meta http-equiv="refresh" content="30">{% endblock %}
+{% block main %}
+<div class="grid kpis">
+  {% for k in ["EMERGENCIA","ALERTA","ATENCAO","NORMAL","OFFLINE","FALHA"] %}
+  <div class="card kpi s-{{k}}"><b>{{ contagem[k] }}</b><span>{{ k|rotulo }}</span></div>
+  {% endfor %}
+</div>
+
+{% if abertos %}<h2>Alertas ativos</h2>
+{% for a in abertos|sort(attribute="aberto_em", reverse=True) %}
+<div class="banner s-{{ a.severidade }}"><b>{{ a.severidade|rotulo }}</b> · {{ a.device_id }} · {{ a.mensagem }}
+  <span style="float:right">desde {{ a.aberto_em|hora }}</span></div>
+{% endfor %}{% endif %}
+
+<h2>Sensores</h2>
+<div class="grid cards">
+{% for d in devs %}
+  <a class="card dev s-{{ d.situacao }}" href="/sensor/{{ d.id }}" style="text-decoration:none;color:inherit">
+    <div style="display:flex;justify-content:space-between"><div><h3>{{ d.nome }}</h3><small>{{ d.id }} · {{ d.bairro }}</small></div>
+      <div><span class="badge">{{ d.situacao|rotulo }}</span></div></div>
+    <div class="big">{% if d.ultima and d.ultima.nivel_agua_cm is not none %}{{ "%.1f"|format(d.ultima.nivel_agua_cm) }}{% else %}—{% endif %}<small> cm</small></div>
+    {{ d.spark|safe }}
+    <div><small>Última leitura: {{ d.ultima.ts|hms if d.ultima else "nunca" }}
+      {% if d.ultima and d.ultima.bateria_v %} · 🔋 {{ "%.2f"|format(d.ultima.bateria_v) }} V{% endif %}
+      {% if "MANUTENCAO" in d.alertas_abertos %} · <b>manutenção</b>{% endif %}</small></div>
+  </a>
+{% endfor %}
+</div>
+{% endblock %}
